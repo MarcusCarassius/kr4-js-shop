@@ -1,0 +1,9 @@
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+# dependencies / build
+node_modules/
+dist/
+# local logs
+*.log
