@@ -34,9 +34,10 @@
 
 /* Учебный диагностический блок практической работы №15. */
 .js-check {
-  border: 1px solid #d5dce5;
+  border: 1px solid #374151;
   border-radius: 12px;
-  background: #f7f9fc;
+  background: #1f2937;
+  color: #f9fafb;
 }
 .js-check .product-output {
   padding: 1rem;
