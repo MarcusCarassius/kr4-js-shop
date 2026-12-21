@@ -101,3 +101,7 @@ git push -u origin feature/js-interactivity
 5. В `js/data.js` временно изменить `isAvailable` на `false`, обновить страницу и проверить статус «Нет в наличии»; затем вернуть `true`.
 
 Учебный объект `product` используется для демонстрации базовых типов и функций. Он не подменяет каталог из `data/products.json`, который продолжает обслуживать функциональность магазина.
+
+
+
+LIGHTHOUSE-ОТЧЁТ: https://pagespeed.web.dev/analysis/https-marcuscarassius-github-io-kr4-js-shop/buexs0b3txfr23u1iua49g?hl=ru&form_factor=mobile
