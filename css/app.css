@@ -3,18 +3,11 @@
 .skip-link { position:absolute; left:-9999px; top:1rem; z-index:1000; background:#fff; color:#111; padding:.75rem; }
 .skip-link:focus { left:1rem; }
 .site-nav__link { display:inline-flex; gap:.35rem; align-items:center; }
-.cart-count { display:inline-grid; place-items:center; min-width:1.5rem; min-height:1.5rem; padding:0 .25rem; border-radius:50%; background:#fff; color:#111; font-weight:700; }
 .catalog-tools { display:grid; grid-template-columns:1fr; gap:.5rem; max-width:36rem; margin:1rem 0 1.5rem; }
-.catalog-tools input,.catalog-tools select,.cart-row input { width:100%; min-height:2.75rem; padding:.55rem; border:1px solid #777; border-radius:.25rem; font:inherit; }
-.product-card__title a { color:inherit; }
+.catalog-tools input,.catalog-tools select,.product-card__title a { color:inherit; }
 .product-actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem; }
 .button--secondary { background:#555; color:#fff; }
 .detail-image { display:block; width:min(100%,28rem); height:auto; margin:1rem 0; }
-.cart-row { display:grid; grid-template-columns:5.5rem 1fr; gap:1rem; align-items:center; padding:1rem 0; border-bottom:1px solid #bbb; }
-.cart-row img { width:5.5rem; height:5.5rem; object-fit:contain; }
-.cart-row__controls { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
-.cart-row__controls input { width:5rem; }
-.cart-summary { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; margin-top:1.5rem; }
 .order-form { display:grid; grid-template-columns:1fr; gap:1rem; max-width:42rem; }
 .form-field { display:grid; gap:.35rem; margin:0; }
 .form-field input,.form-field textarea { width:100%; min-height:2.75rem; padding:.65rem; border:1px solid #777; border-radius:.25rem; font:inherit; }
@@ -54,7 +47,6 @@
 /* Адаптивные изображения, сетки, формы и таблицы */
 .product-card,
 .product-grid,
-.cart-row,
 .order-form,
 .catalog-tools { min-width: 0; }
 .product-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
@@ -79,21 +71,14 @@
   main { padding-top: var(--space-lg); }
   .site-nav__list { justify-content: flex-start; gap: .35rem; }
   .site-nav__link { margin: 0; padding: .55rem .65rem; }
-  .cart-row { grid-template-columns: 4.5rem minmax(0, 1fr); gap: .75rem; }
-  .cart-row img { width: 4.5rem; height: 4.5rem; }
-  .cart-row__controls input { width: 5rem; max-width: 100%; }
-  .cart-summary { align-items: stretch; }
-  .cart-summary .button { text-align: center; }
-  .order-modal { max-height: 90dvh; overflow-y: auto; padding: 1.25rem; }
+            .order-modal { max-height: 90dvh; overflow-y: auto; padding: 1.25rem; }
 }
 
 @media (max-width: 380px) {
   header, main, footer { padding-inline: .75rem; }
   .site-nav__list { gap: .25rem; }
   .site-nav__link { padding: .45rem .5rem; font-size: .9rem; }
-  .cart-row { grid-template-columns: 1fr; }
-  .cart-row img { width: 5rem; height: 5rem; }
-  .product-actions { flex-direction: column; align-items: stretch; }
+      .product-actions { flex-direction: column; align-items: stretch; }
   .product-actions .button { width: 100%; text-align: center; }
 }
 
@@ -111,7 +96,7 @@
 }
 .site-footer__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2rem;
   max-width: var(--container-width, 1200px);
   margin-inline: auto;
@@ -154,3 +139,29 @@
   .site-footer { padding: 2rem 1rem; }
   .site-footer__grid { grid-template-columns: 1fr; gap: 1.5rem; }
 }
+
+/* Брендинг MosShop, общая шапка и подвал в единой цветовой схеме. */
+.site-header { background: var(--color-surface); outline-color: var(--color-border); }
+.site-header__inner { display:flex; align-items:center; justify-content:space-between; gap:1.25rem; max-width:1100px; margin:0 auto; }
+.site-header__logo { display:inline-flex; align-items:center; gap:.6rem; color:var(--color-border); font-size:1.35rem; font-weight:700; white-space:nowrap; }
+.site-header__logo img,.site-footer__brand img { display:block; object-fit:contain; }
+.site-nav__list { margin-top:0; }
+.site-footer { background:var(--color-surface); color:var(--color-border); }
+.site-footer__grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.site-footer__title { color:var(--color-border); }
+.site-footer a { color:var(--color-border); }
+.site-footer a:hover { color:#fff; }
+.site-footer__brand { display:inline-flex; align-items:center; gap:.55rem; text-decoration:none; }
+.site-footer__contact-list li { display:flex; align-items:flex-start; gap:.65rem; }
+.site-footer__contact-list svg,.contact-item svg { flex:0 0 1.25rem; width:1.25rem; height:1.25rem; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; margin-top:.15rem; }
+.site-footer__contact-list address,.contact-item address { font-style:normal; }
+.site-footer__copyright { border-color:var(--color-border); color:var(--color-border); }
+.contacts-layout { display:grid; grid-template-columns:minmax(16rem,.8fr) minmax(0,1.2fr); gap:2rem; align-items:start; }
+.contacts-details { display:grid; gap:1rem; }
+.contact-item { display:flex; align-items:flex-start; gap:.8rem; margin:0; }
+.contact-item svg { width:1.5rem; height:1.5rem; flex-basis:1.5rem; }
+.contact-item span { display:grid; gap:.2rem; }
+.contact-item a { overflow-wrap:anywhere; }
+.contacts-map iframe { display:block; width:100%; min-height:22rem; border:0; border-radius:var(--radius-md); }
+@media (max-width:900px) { .site-header__inner { align-items:flex-start; flex-direction:column; } .site-footer__grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:600px) { .site-footer__grid,.contacts-layout { grid-template-columns:1fr; } .site-nav__list { justify-content:flex-start; } .site-nav__link { margin:0; } .contacts-map iframe { min-height:18rem; } }

@@ -56,10 +56,4 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
   window.initCatalog(products);
   window.initProductDetail(products);
-  window.ShopCart?.render(products);
-  document.getElementById('clear-cart')?.addEventListener('click', () => {
-    window.ShopCart.clear();
-    window.ShopCart.render(products);
-  });
-  window.ShopCart?.updateCount();
 });
