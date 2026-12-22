@@ -1,59 +1,54 @@
-// Практическая работа №15: базовые функции и безопасный вывод.
+// Форматирование и расчёты для объектов товаров каталога.
 function formatPrice(price) {
-  return `${price.toLocaleString('ru-RU')} руб.`;
+  return `${Number(price).toLocaleString('ru-RU')} руб.`;
 }
 
-function calculateDiscount(price, discountPercent) {
-  return price * discountPercent / 100;
+function calculateDiscount(price, discountPercent = 0) {
+  return Number(price) * Number(discountPercent) / 100;
 }
 
-function calculateFinalPrice(price, discountPercent) {
-  const discountValue = calculateDiscount(price, discountPercent);
-  return price - discountValue;
+function calculateFinalPrice(price, discountPercent = 0) {
+  return Number(price) - calculateDiscount(price, discountPercent);
 }
 
 function getProductStatus(product) {
-  if (product.isAvailable) {
-    return 'В наличии';
-  }
-  return 'Нет в наличии';
+  return Number(product.stock) > 0 ? 'В наличии' : 'Нет в наличии';
 }
 
 function createProductSummary(product) {
-  const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
-  const status = getProductStatus(product);
-  return `${product.title}: ${formatPrice(finalPrice)} Статус: ${status}.`;
+  const finalPrice = calculateFinalPrice(product.price, product.discountPercent || 0);
+  return `${product.name}: ${formatPrice(finalPrice)} Статус: ${getProductStatus(product)}.`;
 }
 
-// Проверка объекта и функций в DevTools → Console.
-console.log('Файл main.js подключён');
-console.log('Учебный объект товара:', product);
-console.table(product);
-console.log('Цена:', formatPrice(product.price));
-console.log('Размер скидки:', formatPrice(calculateDiscount(product.price, product.discountPercent)));
-console.log('Итоговая цена:', formatPrice(calculateFinalPrice(product.price, product.discountPercent)));
-console.log('Статус:', getProductStatus(product));
-const productSummary = createProductSummary(product);
-console.log('Краткое описание:', productSummary);
-
-// Инициализация страниц и общих элементов интерфейса магазина.
 document.addEventListener('DOMContentLoaded', async () => {
   const currentFile = location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.site-nav__link').forEach(link => {
     if (link.getAttribute('href') === currentFile) link.setAttribute('aria-current', 'page');
   });
 
-  // Учебный блок присутствует только на главной странице.
   const messageElement = document.querySelector('.js-message');
   const productOutputElement = document.querySelector('.product-output');
-  if (messageElement) {
-    messageElement.textContent = 'JavaScript подключён корректно.';
-  }
-  if (productOutputElement) {
-    productOutputElement.textContent = productSummary;
-  }
+  if (messageElement) messageElement.textContent = 'JavaScript подключён корректно.';
 
   const products = await window.loadProducts();
+  // Каждый товар — объект со строковыми, числовыми и логическими свойствами.
+  console.log('Каталог товаров (массив объектов):');
+  console.table(products);
+  const exampleProduct = products[0];
+  if (exampleProduct) {
+    console.log('Объект товара:', exampleProduct);
+    console.log('Строка (название):', exampleProduct.name);
+    console.log('Число (цена):', exampleProduct.price);
+    console.log('Логическое значение (популярный товар):', exampleProduct.featured);
+    console.log('Итоговая цена:', formatPrice(calculateFinalPrice(exampleProduct.price, exampleProduct.discountPercent || 0)));
+    console.log('Статус:', getProductStatus(exampleProduct));
+    const productSummary = createProductSummary(exampleProduct);
+    console.log('Краткое описание:', productSummary);
+    if (productOutputElement) productOutputElement.textContent = productSummary;
+  } else if (productOutputElement) {
+    productOutputElement.textContent = 'Товары пока не добавлены.';
+  }
+
   const featured = document.getElementById('featured-products');
   if (featured) {
     featured.replaceChildren();
