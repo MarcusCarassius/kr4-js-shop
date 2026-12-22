@@ -165,3 +165,9 @@
 .contacts-map iframe { display:block; width:100%; min-height:22rem; border:0; border-radius:var(--radius-md); }
 @media (max-width:900px) { .site-header__inner { align-items:flex-start; flex-direction:column; } .site-footer__grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:600px) { .site-footer__grid,.contacts-layout { grid-template-columns:1fr; } .site-nav__list { justify-content:flex-start; } .site-nav__link { margin:0; } .contacts-map iframe { min-height:18rem; } }
+
+/* Дополнение: соцсети на странице «Контакты», списки шагов и вопросы-ответы. */
+.contact-item .contacts-socials { display:flex; flex-wrap:wrap; align-items:start; gap:.35rem .85rem; }
+.steps-list { margin:0; padding-left:1.4rem; display:grid; gap:.75rem; line-height:1.6; }
+.info-panel h3 { margin:1rem 0 .35rem; font-size:1.05rem; }
+.info-panel h3:first-child { margin-top:0; }
