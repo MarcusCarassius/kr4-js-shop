@@ -101,3 +101,56 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Общий адаптивный подвал MosShop на всех страницах. */
+.site-footer {
+  margin-top: 3rem;
+  padding: 2.5rem max(1rem, calc((100% - var(--container-width, 1200px)) / 2));
+  color: #f9fafb;
+  background: #111827;
+}
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  max-width: var(--container-width, 1200px);
+  margin-inline: auto;
+}
+.site-footer__column { min-width: 0; }
+.site-footer__title {
+  margin: 0 0 .85rem;
+  color: #fff;
+  font-size: 1.1rem;
+}
+.site-footer__text { margin: 0; line-height: 1.65; }
+.site-footer__list {
+  display: grid;
+  gap: .55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-footer a { color: #dbeafe; text-underline-offset: .2em; overflow-wrap: anywhere; }
+.site-footer a:hover { color: #fff; }
+.site-footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1rem;
+}
+.site-footer__address { font-style: normal; line-height: 1.65; }
+.site-footer__copyright {
+  max-width: var(--container-width, 1200px);
+  margin: 2rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid #374151;
+  color: #cbd5e1;
+  font-size: .9rem;
+}
+@media (max-width: 900px) {
+  .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .site-footer { padding: 2rem 1rem; }
+  .site-footer__grid { grid-template-columns: 1fr; gap: 1.5rem; }
+}
